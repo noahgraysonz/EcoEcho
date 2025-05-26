@@ -33,14 +33,16 @@ def stat(days: int = 7) -> str:
     habits = {h["name"]: h["unit_co2_saving"] for h in db.get("habits", [])}
     cutoff = datetime.utcnow() - timedelta(days=days)
     total = 0.0
+    n = 0
     for log in db.get("logs", []):
         try:
             ts = datetime.fromisoformat(log["ts"])  # naive
         except Exception:
             continue
         if ts >= cutoff:
+            n += 1
             total += habits.get(log["habit"], 0.0) * int(log.get("count", 1))
-    return f"CO2 saving (last {days}d): {total:.2f} kg"
+    return f"CO2 saving (last {days}d): {total:.2f} kg (entries: {n})"
 
 
 def main() -> None:
