@@ -41,7 +41,7 @@ def stat(days: int = 7) -> str:
             continue
         if ts >= cutoff:
             n += 1
-            total += habits.get(log["habit"], 0.0) * int(log.get("count", 1))
+            total += habits.get(log["habit"], 0.0) * int(float(log.get("count", 1)))
     return f"CO2 saving (last {days}d): {total:.2f} kg (entries: {n})"
 
 
@@ -55,7 +55,7 @@ def main() -> None:
 
     d = sub.add_parser("done", help="log one action")
     d.add_argument("name")
-    d.add_argument("count", type=int, nargs="?", default=1)
+    d.add_argument("count", type=float, nargs="?", default=1)
     d.add_argument("--note")
 
     s = sub.add_parser("stat", help="show recent saving")
