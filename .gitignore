@@ -1,9 +1,11 @@
-# temp
-*.log
-.DS_Store
+# cache
+.pytest_cache/
 __pycache__/
-*.pyc
-env/
-.claude
 AGENTS.md
+.DS_Store
+env/
+*.pyc
+*.log
+# temp
 CLAUDE.md
+.claude
