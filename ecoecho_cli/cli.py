@@ -53,12 +53,12 @@ def main() -> None:
     a.add_argument("name")
     a.add_argument("unit", type=float, help="kg CO2 saved per action")
 
-    d = sub.add_parser("done", help="log one action")
+    d = sub.add_parser("done", help="log one action (打卡)")
     d.add_argument("name")
     d.add_argument("count", type=float, nargs="?", default=1)
     d.add_argument("--note")
 
-    s = sub.add_parser("stat", help="show recent saving")
+    s = sub.add_parser("stat", help="show recent saving (近几日统计)")
     s.add_argument("--days", type=int, default=7)
 
     args = p.parse_args()
